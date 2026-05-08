@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ─── Retro WK 2026 Design System ──────────────────────────────────── */
+
+@theme inline {
+  /* Legacy tokens (kept for compatibility) */
+  --color-wk-dark: #0d1117;
+  --color-wk-navy: #0f2545;
+  --color-wk-red: #e63946;
+  --color-wk-gold: #ffd60a;
+  --color-wk-light: #f8f9fa;
+
+  /* Retro palette */
+  --color-retro-cream: #f2ead8;
+  --color-retro-paper: #fdf9f0;
+  --color-retro-ink: #1e130a;
+  --color-retro-burgundy: #7a1515;
+  --color-retro-amber: #c9840a;
+  --color-retro-rust: #b84c26;
+  --color-retro-faded: #7a6a56;
+  --color-retro-border: #c8b89a;
+  --color-retro-dark: #2a1608;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bebas);
+}
+
+:root {
+  --background: #f2ead8;
+  --foreground: #1e130a;
+
+  /* Retro design tokens */
+  --cream: #f2ead8;
+  --paper: #fdf9f0;
+  --ink: #1e130a;
+  --burgundy: #7a1515;
+  --amber: #c9840a;
+  --rust: #b84c26;
+  --faded: #7a6a56;
+  --border: #c8b89a;
+  --dark: #2a1608;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* ─── Retro texture utility ─────────────────────────────────────────── */
+
+.retro-texture {
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(120, 80, 40, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.retro-texture-dark {
+  background-color: var(--dark);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ─── Display font helper ───────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-bebas), "Arial Black", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* ─── Retro rule / divider ──────────────────────────────────────────── */
+
+.retro-rule {
+  border: none;
+  border-top: 1.5px solid var(--border);
+  margin: 0;
+}
+
+/* ─── Retro badge (stamp-style border) ─────────────────────────────── */
+
+.retro-badge {
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 2px var(--amber);
+  border-radius: 2px;
+}
+
+/* ─── Print styles ──────────────────────────────────────────────────── */
+
+@media print {
+  @page {
+    size: A3 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .group-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* ─── Score input cells ─────────────────────────────────────────────── */
+
+.score-cell {
+  width: 28px;
+  text-align: center;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), monospace;
+}
+
+.score-cell:focus {
+  outline: none;
+  border-bottom-color: var(--amber);
+}
+
+/* Score cell gold state when filled */
+.score-filled {
+  border-bottom-color: var(--amber) !important;
+  color: var(--amber) !important;
+}
+
+/* Print poster gold row highlight (top-2 standings) */
+.print-gold {
+  background-color: #fef3c7 !important;
+}
+
+/* ─── Retro button ──────────────────────────────────────────────────── */
+
+.btn-retro-primary {
+  background: var(--burgundy);
+  color: var(--cream);
+  font-family: var(--font-bebas), sans-serif;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-retro-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-retro-amber {
+  background: var(--amber);
+  color: var(--ink);
+  font-family: var(--font-bebas), sans-serif;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn-retro-amber:hover {
+  opacity: 0.88;
+}
